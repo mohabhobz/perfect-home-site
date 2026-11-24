@@ -12,6 +12,7 @@ import SectorsView from './sections/Sectors';
 import AlbumView from './sections/Album';
 import ClientsView from './sections/Clients';
 import ContactView from './sections/Contact';
+import { ExtraServices as XS, RenderToReal as RR, Journey as JR, FromSite as FS } from './sections/NewSections';
 
 // Each section re-renders only when the values it reads change (scrolling updates a few of them every frame).
 const FlyingLogo = memo(FlyingLogoView, (a, b) => same(a.v, b.v, ["t","logo"]));
@@ -27,6 +28,12 @@ const Album = memo(AlbumView, (a, b) => same(a.v, b.v, ["t","edge","th","font","
 const Clients = memo(ClientsView, (a, b) => same(a.v, b.v, ["t","edge","th","font","proofRef","clLeave","proofClients","originSide"]));
 const Contact = memo(ContactView, (a, b) => same(a.v, b.v, ["img","contactScale","edge","dir","font","t","onSubmit","formBtn","th"]));
 
+const NK = ['th','edge','font','lang','dir'];
+const ExtraServices = memo(XS, (a, b) => same(a.v, b.v, NK));
+const RenderToReal = memo(RR, (a, b) => same(a.v, b.v, NK));
+const Journey = memo(JR, (a, b) => same(a.v, b.v, NK));
+const FromSite = memo(FS, (a, b) => same(a.v, b.v, NK));
+
 export default function SiteView({ v }) {
   return (
     <div dir={A(v.dir)} lang={A(v.lang)} style={{ "--ph-origin": `${S(v.originSide)}`, "background": `${S(v.th?.bg)}`, "color": `${S(v.th?.text)}`, "fontFamily": `${S(v.font?.body)}`, "minHeight": "100vh", "position": "relative", "transition": "background 300ms ease, color 300ms ease" }}>
@@ -37,9 +44,13 @@ export default function SiteView({ v }) {
       <Top v={v} />
       <About v={v} />
       <Services v={v} />
+      <ExtraServices v={v} />
       <HomeLife v={v} />
       <Sectors v={v} />
       <Album v={v} />
+      <RenderToReal v={v} />
+      <Journey v={v} />
+      <FromSite v={v} />
       <Clients v={v} />
       <Contact v={v} />
     </div>

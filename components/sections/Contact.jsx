@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { S, A, AR, R } from '../../lib/view-helpers';
+import SocialLinks from '../SocialLinks';
 
 export default function Contact({ v }) {
   return (
@@ -118,6 +119,7 @@ export default function Contact({ v }) {
             <p style={{ "margin": "0", "maxWidth": "280px" }}>
               {`${S(v.t?.tagline)}`}
             </p>
+            <SocialLinks v={v} />
             {' '}
           </div>
           {' '}
@@ -165,11 +167,7 @@ export default function Contact({ v }) {
               </span>
             </a>
             {' '}
-            <a href={"https://www.instagram.com/phome_sa"} target={"_blank"} rel={"noopener"} className={"ph-flink"}>
-              <span dir={"ltr"}>
-                {"Instagram @phome_sa"}
-              </span>
-            </a>
+
             {' '}
           </div>
           {' '}

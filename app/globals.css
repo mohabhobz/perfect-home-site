@@ -107,3 +107,19 @@ a{color:inherit}
   .ph-glass { background: rgba(255,255,255,0.9) !important; }
   .rv { filter: none !important; }
 }
+
+/* New sections (preview) */
+.ph-xs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
+@media (max-width:1100px){.ph-xs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ph-xs{grid-template-columns:1fr}}
+.ph-jr{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+.ph-jr::-webkit-scrollbar{display:none}
+.ph-mq-in{animation:phmq 60s linear infinite;will-change:transform}
+.ph-mq-b{animation-duration:72s;animation-direction:reverse}
+@keyframes phmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[dir="rtl"] .ph-mq-in{animation-name:phmqr}
+@keyframes phmqr{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion: reduce){.ph-mq-in{animation:none}}
+.ph-soc{transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms cubic-bezier(0.23,1,0.32,1)}
+@media (hover:hover){.ph-soc:hover{background:#C9A45C;border-color:#C9A45C !important;color:#0B0C0E !important}}
+.ph-soc:active{transform:scale(0.94)}

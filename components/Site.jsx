@@ -63,5 +63,12 @@ export default function Site() {
 
   useLayoutEffect(() => () => { if (logic.componentWillUnmount) logic.componentWillUnmount(); }, [logic]);
 
+  // Keep <html lang/dir> in step with the chosen language (screen readers, scrollbar side, browser translation).
+  useLayoutEffect(() => {
+    const el = document.documentElement;
+    if (v.lang && el.lang !== v.lang) el.lang = v.lang;
+    if (v.dir && el.dir !== v.dir) el.dir = v.dir;
+  }, [v.lang, v.dir]);
+
   return <SiteView v={v} />;
 }
