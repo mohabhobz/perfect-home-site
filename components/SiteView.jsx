@@ -12,7 +12,7 @@ import SectorsView from './sections/Sectors';
 import AlbumView from './sections/Album';
 import ClientsView from './sections/Clients';
 import ContactView from './sections/Contact';
-import { ExtraServices as XS, RenderToReal as RR, Journey as JR, FromSite as FS } from './sections/NewSections';
+import { ExtraServices as XS, RenderToReal as RR, Journey as JR, FromSite as FS, ProfileDownload as PD } from './sections/NewSections';
 
 // Each section re-renders only when the values it reads change (scrolling updates a few of them every frame).
 const FlyingLogo = memo(FlyingLogoView, (a, b) => same(a.v, b.v, ["t","logo"]));
@@ -33,6 +33,7 @@ const ExtraServices = memo(XS, (a, b) => same(a.v, b.v, NK));
 const RenderToReal = memo(RR, (a, b) => same(a.v, b.v, NK));
 const Journey = memo(JR, (a, b) => same(a.v, b.v, NK));
 const FromSite = memo(FS, (a, b) => same(a.v, b.v, NK));
+const ProfileDownload = memo(PD, (a, b) => same(a.v, b.v, NK));
 
 export default function SiteView({ v }) {
   return (
@@ -52,6 +53,7 @@ export default function SiteView({ v }) {
       <Journey v={v} />
       <FromSite v={v} />
       <Clients v={v} />
+      <ProfileDownload v={v} />
       <Contact v={v} />
     </div>
   );

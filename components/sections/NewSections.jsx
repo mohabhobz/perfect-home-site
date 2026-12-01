@@ -211,3 +211,36 @@ export function FromSite({ v }) {
     </section>
   );
 }
+
+const PROFILE = {
+  ar: { eyebrow: 'الملف التعريفي', title: 'كل ما تحتاج معرفته عنّا، في ملف واحد.', body: 'أنشطتنا وخدماتنا، والقطاعات التي نفّذنا لها، ونماذج من أعمالنا، وبيانات التواصل.', meta: 'ملف PDF من 12 صفحة، 8 ميجابايت', dl: 'حمّل الملف التعريفي', view: 'اعرض الملف', alt: 'غلاف الملف التعريفي للمساكن المتقنة' },
+  en: { eyebrow: 'Company profile', title: 'Everything about us, in one file.', body: 'Our activities and services, the sectors we build for, selected work and contact details. The profile is in Arabic.', meta: 'PDF, 12 pages, 8 MB', dl: 'Download the profile', view: 'View the file', alt: 'Perfect Home company profile cover' },
+};
+
+export function ProfileDownload({ v }) {
+  const c = PROFILE[v.lang === 'en' ? 'en' : 'ar'];
+  const href = '/media/profile/Perfect-Home-Company-Profile.pdf?v=1';
+  return (
+    <section id="profile" aria-label={c.eyebrow} style={{ padding: `clamp(80px, 9vw, 140px) ${v.edge}`, background: v.th?.surface }}>
+      <div className="ph-pf">
+        <div className="ph-pf-img rv">
+          <img src="/media/profile/p3.webp?v=1" alt="" loading="lazy" decoding="async" className="ph-pf-back" />
+          <img src="/media/profile/cover.webp?v=1" alt={c.alt} loading="lazy" decoding="async" className="ph-pf-front" />
+        </div>
+        <div className="rv" style={{ minWidth: 0 }}>
+          <p style={{ margin: '0 0 20px', fontSize: 14, color: v.th?.accent }}>{c.eyebrow}</p>
+          <h2 style={{ margin: 0, fontFamily: v.font?.display, fontWeight: 700, fontSize: 'clamp(30px, 3.2vw, 50px)', lineHeight: v.font?.lh, textWrap: 'balance' }}>{c.title}</h2>
+          <p style={{ margin: '20px 0 0', fontSize: 17, lineHeight: 1.85, color: v.th?.muted, maxWidth: 520 }}>{c.body}</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 32 }}>
+            <a href={href} download="Perfect-Home-Company-Profile.pdf" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, minHeight: 48, padding: '0 22px', borderRadius: 6, background: '#C9A45C', color: '#0B0C0E', textDecoration: 'none', fontWeight: 700, fontSize: 15 }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              {c.dl}
+            </a>
+            <a href={href} target="_blank" rel="noopener" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, padding: '0 22px', borderRadius: 6, border: `1px solid ${v.th?.line}`, color: v.th?.text, textDecoration: 'none', fontSize: 15 }}>{c.view}</a>
+          </div>
+          <p style={{ margin: '16px 0 0', fontSize: 13, color: v.th?.faint }}>{c.meta}</p>
+        </div>
+      </div>
+    </section>
+  );
+}

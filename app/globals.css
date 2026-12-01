@@ -123,3 +123,11 @@ a{color:inherit}
 .ph-soc{transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms cubic-bezier(0.23,1,0.32,1)}
 @media (hover:hover){.ph-soc:hover{background:#C9A45C;border-color:#C9A45C !important;color:#0B0C0E !important}}
 .ph-soc:active{transform:scale(0.94)}
+
+/* Company profile download */
+.ph-pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.ph-pf-img{position:relative;aspect-ratio:16/11;min-width:0}
+.ph-pf-img img{position:absolute;width:86%;aspect-ratio:16/9;object-fit:cover;display:block;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.ph-pf-back{inset-inline-start:0;top:0;opacity:.9}
+.ph-pf-front{inset-inline-end:0;bottom:0}
+@media (max-width:760px){.ph-pf{grid-template-columns:1fr}.ph-pf-img{order:-1}}
