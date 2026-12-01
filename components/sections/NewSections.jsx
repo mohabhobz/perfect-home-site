@@ -213,8 +213,8 @@ export function FromSite({ v }) {
 }
 
 const PROFILE = {
-  ar: { eyebrow: 'الملف التعريفي', title: 'كل ما تحتاج معرفته عنّا، في ملف واحد.', body: 'أنشطتنا وخدماتنا، والقطاعات التي نفّذنا لها، ونماذج من أعمالنا، وبيانات التواصل.', meta: 'ملف PDF من 12 صفحة، 8 ميجابايت', dl: 'حمّل الملف التعريفي', view: 'اعرض الملف', alt: 'غلاف الملف التعريفي للمساكن المتقنة' },
-  en: { eyebrow: 'Company profile', title: 'Everything about us, in one file.', body: 'Our activities and services, the sectors we build for, selected work and contact details. The profile is in Arabic.', meta: 'PDF, 12 pages, 8 MB', dl: 'Download the profile', view: 'View the file', alt: 'Perfect Home company profile cover' },
+  ar: { eyebrow: 'الملف التعريفي', title: 'كل ما تحتاج معرفته عنّا، في ملف واحد.', body: 'أنشطتنا وخدماتنا، والقطاعات التي نفّذنا لها، ونماذج من أعمالنا، وبيانات التواصل.', dl: 'حمّل الملف التعريفي', view: 'اعرض الملف', alt: 'غلاف الملف التعريفي للمساكن المتقنة' },
+  en: { eyebrow: 'Company profile', title: 'Everything about us, in one file.', body: 'Our activities and services, the sectors we build for, selected work and contact details. The profile is in Arabic.', dl: 'Download the profile', view: 'View the file', alt: 'Perfect Home company profile cover' },
 };
 
 export function ProfileDownload({ v }) {
@@ -238,7 +238,6 @@ export function ProfileDownload({ v }) {
             </a>
             <a href={href} target="_blank" rel="noopener" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, padding: '0 22px', borderRadius: 6, border: `1px solid ${v.th?.line}`, color: v.th?.text, textDecoration: 'none', fontSize: 15 }}>{c.view}</a>
           </div>
-          <p style={{ margin: '16px 0 0', fontSize: 13, color: v.th?.faint }}>{c.meta}</p>
         </div>
       </div>
     </section>
